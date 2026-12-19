@@ -40,8 +40,8 @@ export const SITE_INFO = {
   crp: 'CRP 07/43941',
   approach: 'Orientação Psicanalítica',
   location: 'Atendimento Online · São Valentim do Sul, RS',
-  email: 'whandgerw@yahoo.com.br',
-  emailHref: 'mailto:whandgerw@yahoo.com.br',
+  email: 'meuemail@gmail.com',
+  emailHref: 'mailto:meuemail@gmail.com',
   instagramHandle: '@psi.eduardapriebe',
   instagramHref:
     'https://www.instagram.com/psi.eduardapriebe?igsh=a2w0cmdwb2kweHpv',
