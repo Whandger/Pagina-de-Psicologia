@@ -1,0 +1,153 @@
+.about {
+  padding-block: var(--section-space);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: clamp(2.5rem, 5vw, 4.75rem);
+}
+
+.about__subtitle {
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-style: italic;
+  color: var(--accent-sage);
+}
+
+.about__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin-top: 1.75rem;
+}
+
+.about__bio p {
+  font-size: 1rem;
+  line-height: 1.78;
+  color: var(--ink-secondary);
+}
+
+.about__credentials {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.about__credential {
+  display: grid;
+  grid-template-columns: minmax(170px, 210px) 1fr;
+  gap: 0.75rem 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.about__credential:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.about__credential dt {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.about__credential dd {
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+/* Portrait Column */
+.about__media {
+  position: sticky;
+  top: calc(var(--header-height) + 2rem);
+}
+
+.about__figure {
+  position: relative;
+  max-width: 430px;
+  margin-inline: auto;
+}
+
+.about__frame-accent {
+  position: absolute;
+  inset: 14px -14px 36px 14px;
+  border-radius: var(--radius-lg);
+  border: 1px solid hsla(22 33% 50% / 0.32);
+  pointer-events: none;
+}
+
+.about__photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-medium);
+  background-color: var(--bg-tinted);
+}
+
+.about__photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 700ms var(--ease-editorial);
+}
+
+.about__photo-wrap:hover img {
+  transform: scale(1.02);
+}
+
+.about__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.9rem;
+  padding-inline: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 960px) {
+  .about__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .about__media {
+    position: static;
+  }
+
+  .about__figure {
+    max-width: 360px;
+  }
+
+  .about__frame-accent {
+    inset: 10px -10px 36px 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about__credential {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+
+  .about__figure {
+    max-width: 100%;
+  }
+
+  .about__frame-accent {
+    display: none;
+  }
+}
