@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Global Base Styles, Paper Grain Depth & Accessible Interactive Primitives
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.68;
+  color: var(--ink-primary);
+  background-color: var(--bg-canvas);
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Subtle warm linen paper texture overlay for organic tactile depth */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--ink-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+::selection {
+  background-color: var(--accent-sage);
+  color: var(--ink-on-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-sage);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--bg-deep);
+  color: var(--ink-on-dark);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: top var(--duration-fast) var(--ease-editorial);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Layout Containers */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+/* Reusable Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 48px;
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-base) var(--ease-editorial),
+    color var(--duration-base) var(--ease-editorial),
+    border-color var(--duration-base) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-base) var(--ease-editorial);
+}
+
+.btn svg {
+  flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+.btn:hover svg.icon-arrow {
+  transform: translateX(3px);
+}
+
+.btn--primary {
+  background-color: var(--accent-sage);
+  color: var(--ink-on-dark);
+  border: 1px solid transparent;
+  box-shadow: 0 6px 18px hsla(148 25% 24% / 0.18);
+}
+
+.btn--primary:hover {
+  background-color: var(--accent-sage-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px hsla(148 25% 20% / 0.24);
+}
+
+.btn--secondary {
+  background-color: transparent;
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.btn--secondary:hover {
+  background-color: var(--bg-surface);
+  border-color: var(--ink-primary);
+  transform: translateY(-2px);
+}
+
+.btn--light {
+  background-color: var(--bg-surface);
+  color: var(--bg-deep);
+  border: 1px solid transparent;
+  box-shadow: 0 8px 24px hsla(0 0% 0% / 0.16);
+}
+
+.btn--light:hover {
+  background-color: var(--bg-tinted);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px hsla(0 0% 0% / 0.22);
+}
+
+.btn--ghost-light {
+  background-color: hsla(38 28% 95% / 0.08);
+  color: var(--ink-on-dark);
+  border: 1px solid var(--border-on-dark);
+}
+
+.btn--ghost-light:hover {
+  background-color: hsla(38 28% 95% / 0.16);
+  border-color: hsla(38 28% 95% / 0.35);
+  transform: translateY(-2px);
+}
+
+.btn--sm {
+  min-height: 40px;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.84rem;
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  min-width: 0;
+  max-width: 100%;
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity var(--duration-slow) var(--ease-editorial),
+    transform var(--duration-slow) var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
